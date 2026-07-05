@@ -37,9 +37,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex h-screen overflow-hidden">
+          <div className="flex flex-col md:flex-row h-screen overflow-hidden">
             <Sidebar />
-            <main className="flex-1 overflow-auto">
+            <main className="flex-1 overflow-auto pb-[70px] md:pb-0">
               {children}
             </main>
           </div>

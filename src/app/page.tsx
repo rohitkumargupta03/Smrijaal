@@ -160,7 +160,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-mesh">
-      <div className="relative z-10 p-8">
+      <div className="relative z-10 p-4 md:p-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -180,10 +180,10 @@ export default function Dashboard() {
             </motion.div>
 
             <div className="space-y-2">
-              <h1 className="text-5xl font-bold tracking-tight">
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
                 <span className="gradient-text">Smrijaal</span>
               </h1>
-              <p className="text-sm text-[var(--muted-foreground)] font-medium tracking-wide">
+              <p className="text-xs md:text-sm text-[var(--muted-foreground)] font-medium tracking-wide">
                 स्मृजाल — Memory Web
               </p>
             </div>
@@ -203,23 +203,23 @@ export default function Dashboard() {
             <div className="relative group">
               <div className="absolute -inset-0.5 bg-gradient-to-r from-teal-500 via-purple-500 to-teal-500 rounded-2xl opacity-20 group-hover:opacity-40 blur-sm transition-opacity duration-500" />
               <div className="relative flex items-center bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-lg">
-                <Search className="w-5 h-5 ml-5 text-[var(--muted-foreground)]" />
+                <Search className="w-4 h-4 md:w-5 md:h-5 ml-3 md:ml-5 text-[var(--muted-foreground)] flex-shrink-0" />
                 <input
                   type="text"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="What would you like to research?"
-                  className="flex-1 px-4 py-4 bg-transparent text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] outline-none text-base"
+                  className="flex-1 px-3 py-3 md:px-4 md:py-4 bg-transparent text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] outline-none text-sm md:text-base min-w-0"
                 />
                 <motion.button
                   type="submit"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   disabled={!topic.trim()}
-                  className="mr-2 px-6 py-2.5 bg-gradient-to-r from-teal-600 to-teal-500 text-white rounded-xl font-medium text-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300"
+                  className="mr-1 md:mr-2 px-4 py-2 md:px-6 md:py-2.5 bg-gradient-to-r from-teal-600 to-teal-500 text-white rounded-xl font-medium text-xs md:text-sm flex items-center gap-1 md:gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-teal-500/25 transition-all duration-300"
                 >
-                  Research
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="hidden sm:inline">Research</span>
+                  <ArrowRight className="w-3 h-3 md:w-4 md:h-4" />
                 </motion.button>
               </div>
             </div>
@@ -247,7 +247,7 @@ export default function Dashboard() {
               <TrendingUp className="w-4 h-4" />
               Knowledge Base Overview
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {statCards.map((stat) => {
                 const Icon = stat.icon;
                 return (
@@ -347,7 +347,7 @@ export default function Dashboard() {
               <Zap className="w-4 h-4" />
               System Capabilities
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               {[
                 { label: "Autonomous Research", desc: "8-step pipeline" },
                 { label: "Knowledge Graph", desc: "Entities + Relations" },
@@ -372,7 +372,7 @@ export default function Dashboard() {
           {/* Footer */}
           <motion.footer
             variants={itemVariants}
-            className="mt-12 pt-8 pb-8 border-t border-[var(--border)] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[var(--muted-foreground)]"
+            className="mt-12 pt-8 pb-4 border-t border-[var(--border)] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[var(--muted-foreground)]"
           >
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-teal-500" />

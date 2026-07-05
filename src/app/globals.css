@@ -359,6 +359,16 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
 }
 
+@media (max-width: 768px) {
+  .sidebar-link {
+    padding: 8px 4px;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+    border-radius: 12px;
+  }
+}
+
 .sidebar-link:hover {
   background: var(--secondary);
   color: var(--foreground);

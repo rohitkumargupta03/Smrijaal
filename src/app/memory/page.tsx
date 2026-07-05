@@ -156,7 +156,7 @@ export default function MemoryPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.1 }}
-          className="grid grid-cols-5 gap-3"
+          className="grid grid-cols-3 sm:grid-cols-5 gap-2 md:gap-3"
         >
           {Object.entries(ACTION_CONFIG).map(([action, config]) => {
             const Icon = config.icon;
@@ -164,17 +164,17 @@ export default function MemoryPage() {
               <button
                 key={action}
                 onClick={() => setFilter(filter === action ? "All" : action)}
-                className={`p-3 rounded-xl border text-center transition-all ${
+                className={`p-2 md:p-3 rounded-xl border text-center transition-all ${
                   filter === action
                     ? config.bg + " border"
                     : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--muted-foreground)]"
                 }`}
               >
                 <Icon className={`w-4 h-4 mx-auto ${config.color}`} />
-                <p className={`text-lg font-bold mt-1 ${config.color}`}>
+                <p className={`text-base md:text-lg font-bold mt-1 ${config.color}`}>
                   {actionCounts[action] || 0}
                 </p>
-                <p className="text-[10px] text-[var(--muted-foreground)]">
+                <p className="text-[9px] md:text-[10px] text-[var(--muted-foreground)] truncate px-1">
                   {config.label}
                 </p>
               </button>
@@ -183,24 +183,26 @@ export default function MemoryPage() {
         </motion.div>
 
         {/* Filter */}
-        <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-[var(--muted-foreground)]" />
-          <div className="flex gap-1">
-            {FILTER_OPTIONS.map((opt) => (
-              <button
-                key={opt}
-                onClick={() => setFilter(opt)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
-                  filter === opt
-                    ? "bg-teal-500/10 text-teal-500 border border-teal-500/20"
-                    : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
-                }`}
-              >
-                {opt.charAt(0).toUpperCase() + opt.slice(1)}
-              </button>
-            ))}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto flex-wrap">
+            <Filter className="w-4 h-4 flex-shrink-0 text-[var(--muted-foreground)]" />
+            <div className="flex flex-wrap gap-1">
+              {FILTER_OPTIONS.map((opt) => (
+                <button
+                  key={opt}
+                  onClick={() => setFilter(opt)}
+                  className={`px-2 py-1 md:px-3 md:py-1 rounded-lg text-xs font-medium transition-colors ${
+                    filter === opt
+                      ? "bg-teal-500/10 text-teal-500 border border-teal-500/20"
+                      : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+                  }`}
+                >
+                  {opt.charAt(0).toUpperCase() + opt.slice(1)}
+                </button>
+              ))}
+            </div>
           </div>
-          <span className="ml-auto text-xs text-[var(--muted-foreground)]">
+          <span className="sm:ml-auto text-xs text-[var(--muted-foreground)] self-end sm:self-auto">
             {filteredEvents.length} events
           </span>
         </div>
