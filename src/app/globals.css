@@ -1,26 +1,521 @@
 @import "tailwindcss";
 
+/* ============================================================
+   SMRIJAAL (स्मृजाल) — Design System
+   Deep teal accent on zinc/slate base, premium feel
+   "Memory Web" — AI-Native Intelligence Workspace
+   ============================================================ */
+
+@theme {
+  --color-primary: #0d9488;
+  --color-primary-light: #14b8a6;
+  --color-primary-dark: #0f766e;
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
+  
+  --color-accent: #f59e0b;
+  --color-accent-light: #fbbf24;
+  
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  
+  --font-heading: "Geist", "Inter Tight", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", monospace;
+}
+
+/* ============================================================
+   Base Styles
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafa;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --ring: #0d9488;
+  --sidebar: #f8fafc;
+  --sidebar-border: #e4e4e7;
+  --sidebar-foreground: #334155;
+  --sidebar-active: #0d9488;
+  
+  --confidence-high: #14b8a6;
+  --confidence-medium: #f59e0b;
+  --confidence-low: #71717a;
+  --confidence-contradicted: #ef4444;
+
+  --glow-teal: rgba(20, 184, 166, 0.15);
+  --glow-purple: rgba(168, 85, 247, 0.15);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --primary: #14b8a6;
+  --primary-foreground: #042f2e;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --border: #3f3f46;
+  --ring: #14b8a6;
+  --sidebar: #0f0f11;
+  --sidebar-border: #27272a;
+  --sidebar-foreground: #94a3b8;
+  --sidebar-active: #14b8a6;
+
+  --glow-teal: rgba(20, 184, 166, 0.08);
+  --glow-purple: rgba(168, 85, 247, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================================
+   Typography
+   ============================================================ */
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* ============================================================
+   Scrollbar Styling
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 3px;
+  opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.5;
+}
+
+/* ============================================================
+   Animated Background Mesh
+   ============================================================ */
+
+.bg-mesh {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-mesh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, var(--glow-teal), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 20%, var(--glow-purple), transparent),
+    radial-gradient(ellipse 50% 60% at 50% 80%, rgba(245, 158, 11, 0.06), transparent);
+  pointer-events: none;
+  z-index: 0;
+  animation: mesh-drift 20s ease-in-out infinite alternate;
+}
+
+@keyframes mesh-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-2%, 3%) scale(1.02);
+  }
+  100% {
+    transform: translate(2%, -2%) scale(0.98);
   }
 }
 
-body {
-  background: var(--background);
+/* ============================================================
+   Glass Card Effect
+   ============================================================ */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.glass-card:hover {
+  border-color: rgba(20, 184, 166, 0.3);
+  box-shadow: 0 0 24px -4px var(--glow-teal);
+}
+
+/* ============================================================
+   Stat Card with hover glow
+   ============================================================ */
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: inherit;
+}
+
+.stat-card:hover {
+  border-color: rgba(20, 184, 166, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -8px rgba(20, 184, 166, 0.15);
+}
+
+/* ============================================================
+   Confidence Badge Colors
+   ============================================================ */
+
+.confidence-high {
+  color: var(--confidence-high);
+  background-color: color-mix(in srgb, var(--confidence-high) 15%, transparent);
+}
+
+.confidence-medium {
+  color: var(--confidence-medium);
+  background-color: color-mix(in srgb, var(--confidence-medium) 15%, transparent);
+}
+
+.confidence-low {
+  color: var(--confidence-low);
+  background-color: color-mix(in srgb, var(--confidence-low) 15%, transparent);
+}
+
+.confidence-contradicted {
+  color: var(--confidence-contradicted);
+  background-color: color-mix(in srgb, var(--confidence-contradicted) 15%, transparent);
+}
+
+/* ============================================================
+   Animation Utilities
+   ============================================================ */
+
+@keyframes pulse-teal {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(20, 184, 166, 0);
+  }
+}
+
+.pulse-teal {
+  animation: pulse-teal 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    var(--muted-foreground) 50%,
+    var(--muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  opacity: 0.1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes typing-dots {
+  0%, 20% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+.typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: typing-dots 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #14b8a6, #a855f7, #f59e0b, #14b8a6);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 8s ease infinite;
+}
+
+@keyframes border-glow {
+  0%, 100% {
+    border-color: rgba(20, 184, 166, 0.2);
+    box-shadow: 0 0 12px -4px rgba(20, 184, 166, 0.1);
+  }
+  50% {
+    border-color: rgba(20, 184, 166, 0.5);
+    box-shadow: 0 0 20px -4px rgba(20, 184, 166, 0.25);
+  }
+}
+
+.border-glow {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   Sidebar Styles
+   ============================================================ */
+
+.sidebar {
+  background-color: var(--sidebar);
+  border-right: 1px solid var(--sidebar-border);
+  color: var(--sidebar-foreground);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sidebar-foreground);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  position: relative;
+}
+
+.sidebar-link:hover {
+  background: var(--secondary);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar-link.active {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--sidebar-active) 15%, transparent), color-mix(in srgb, var(--sidebar-active) 8%, transparent));
+  color: var(--sidebar-active);
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--sidebar-active) 20%, transparent);
+}
+
+/* ============================================================
+   Chat Message Styles
+   ============================================================ */
+
+.chat-bubble-user {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 20px 20px 4px 20px;
+  box-shadow: 0 4px 12px -2px rgba(20, 184, 166, 0.3);
+}
+
+.chat-bubble-assistant {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  border-radius: 20px 20px 20px 4px;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================
+   Pipeline Step Animations
+   ============================================================ */
+
+.pipeline-step {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pipeline-step.active {
+  transform: scale(1.02);
+}
+
+.pipeline-step.completed {
+  opacity: 0.7;
+}
+
+/* ============================================================
+   Knowledge Graph Node
+   ============================================================ */
+
+.graph-node-tooltip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================================
+   Markdown Content Styles (for Synthesis + Chat)
+   ============================================================ */
+
+.prose-smrijaal {
+  line-height: 1.7;
+}
+
+.prose-smrijaal h1 { font-size: 1.75rem; margin-top: 2rem; margin-bottom: 1rem; }
+.prose-smrijaal h2 { font-size: 1.4rem; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--primary); }
+.prose-smrijaal h3 { font-size: 1.15rem; margin-top: 1.25rem; margin-bottom: 0.5rem; }
+.prose-smrijaal p { margin-bottom: 0.75rem; }
+.prose-smrijaal ul, .prose-smrijaal ol { margin-bottom: 0.75rem; padding-left: 1.5rem; }
+.prose-smrijaal li { margin-bottom: 0.25rem; }
+.prose-smrijaal code { 
+  background: var(--muted); 
+  padding: 2px 6px; 
+  border-radius: 4px; 
+  font-size: 0.875em;
+  font-family: var(--font-mono);
+}
+.prose-smrijaal blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--muted-foreground);
+}
+.prose-smrijaal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.prose-smrijaal th, .prose-smrijaal td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.prose-smrijaal th {
+  background: var(--muted);
+  font-weight: 600;
+}
+.prose-smrijaal strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Input Focus Ring
+   ============================================================ */
+
+.input-premium {
+  transition: all 0.3s ease;
+}
+
+.input-premium:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+  outline: none;
+}
+
+/* ============================================================
+   Badge Styles
+   ============================================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-teal {
+  background: color-mix(in srgb, #14b8a6 15%, transparent);
+  color: #14b8a6;
+}
+
+.badge-purple {
+  background: color-mix(in srgb, #a855f7 15%, transparent);
+  color: #a855f7;
+}
+
+.badge-amber {
+  background: color-mix(in srgb, #f59e0b 15%, transparent);
+  color: #f59e0b;
+}
+
+.badge-red {
+  background: color-mix(in srgb, #ef4444 15%, transparent);
+  color: #ef4444;
+}
+
+.badge-zinc {
+  background: color-mix(in srgb, #71717a 15%, transparent);
+  color: #71717a;
 }

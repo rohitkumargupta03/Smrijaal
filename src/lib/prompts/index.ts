@@ -1,5 +1,5 @@
 // ============================================================
-// VARNIKA AI — Prompt Templates
+// SMRIJAAL AI — Prompt Templates
 // Versioned prompts for extraction, synthesis, chat, etc.
 // ============================================================
 
@@ -116,7 +116,7 @@ ${insights.map((i) => `- ${i.obvious ? "[Obvious]" : "[Non-obvious]"}: ${i.conte
 Generate a complete research report. Reference specific facts using [citation:FACT_ID] format. Be comprehensive but clear.`;
 }
 
-export const CHAT_SYSTEM_PROMPT = `You are Varnika, an AI research assistant with access to a persistent knowledge base. Your responses are always grounded in evidence.
+export const CHAT_SYSTEM_PROMPT = `You are Smrijaal, an AI research assistant with access to a persistent knowledge base. Your responses are always grounded in evidence.
 
 RULES:
 1. Answer questions using the provided knowledge context

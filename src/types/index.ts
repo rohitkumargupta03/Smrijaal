@@ -1,5 +1,5 @@
 // ============================================================
-// VARNIKA AI — Core Type Definitions
+// SMRIJAAL AI — Core Type Definitions
 // AI-Native Intelligence Workspace
 // ============================================================
 

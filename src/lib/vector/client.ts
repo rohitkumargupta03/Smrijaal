@@ -1,5 +1,5 @@
 // ============================================================
-// VARNIKA AI — Pinecone Vector Client
+// SMRIJAAL AI — Pinecone Vector Client
 // Embedding + semantic search for knowledge chunks
 // ============================================================
 import { Pinecone } from "@pinecone-database/pinecone";
@@ -16,7 +16,7 @@ function getPineconeClient(): Pinecone {
 }
 
 function getIndex() {
-  const indexName = process.env.PINECONE_INDEX_NAME || "varnikaai";
+  const indexName = process.env.PINECONE_INDEX_NAME || "smrijaalai";
   return getPineconeClient().index(indexName);
 }
 
@@ -80,7 +80,8 @@ export async function upsertVectors(
         };
       })
     );
-    await index.upsert(records);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await index.upsert(records as any);
   }
 }
 

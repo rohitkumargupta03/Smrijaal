@@ -1,5 +1,5 @@
 -- ============================================================
--- VARNIKA AI — Supabase Database Schema
+-- SMRIJAAL AI — Supabase Database Schema
 -- Knowledge Graph + Memory + Evidence Traceability
 -- ============================================================
 

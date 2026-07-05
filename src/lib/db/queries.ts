@@ -1,5 +1,5 @@
 // ============================================================
-// VARNIKA AI — Database Query Functions
+// SMRIJAAL AI — Database Query Functions
 // Knowledge Graph + Memory + Evidence CRUD
 // ============================================================
 import { getServerSupabase } from "./client";
@@ -345,12 +345,12 @@ export async function logMemoryEvent(entry: {
   return data;
 }
 
-export async function getMemoryLog(limit = 50): Promise<MemoryLogEntry[]> {
+export async function getMemoryLog(limit = 50, offset = 0): Promise<MemoryLogEntry[]> {
   const { data, error } = await db()
     .from("memory_log")
     .select()
     .order("created_at", { ascending: false })
-    .limit(limit);
+    .range(offset, offset + limit - 1);
   if (error) throw error;
   return data || [];
 }

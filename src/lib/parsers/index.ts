@@ -1,11 +1,14 @@
 // ============================================================
-// VARNIKA AI — File Parsers
+// SMRIJAAL AI — File Parsers
 // Parse various file types into raw text for knowledge extraction
 // ============================================================
+import { GEMINI_MODEL } from "@/lib/llm/gemini";
 
 // PDF Parser
 export async function parsePDF(buffer: Buffer): Promise<string> {
-  const pdfParse = (await import("pdf-parse")).default;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const pdfParseModule = await import("pdf-parse") as any;
+  const pdfParse = pdfParseModule.default || pdfParseModule;
   const data = await pdfParse(buffer);
   return data.text;
 }
@@ -37,7 +40,7 @@ export async function parseURL(url: string): Promise<string> {
   const response = await fetch(url, {
     headers: {
       "User-Agent":
-        "Mozilla/5.0 (compatible; VarnikaBot/1.0; +https://varnika-ai.vercel.app)",
+        "Mozilla/5.0 (compatible; SmrijaalBot/1.0; +https://smrijaal-ai.vercel.app)",
     },
   });
 
@@ -107,7 +110,7 @@ export async function parseImage(
   const apiKey = process.env.GEMINI_API_KEY!;
 
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -149,7 +152,7 @@ export async function parseAudio(
   const apiKey = process.env.GEMINI_API_KEY!;
 
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

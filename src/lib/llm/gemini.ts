@@ -1,11 +1,11 @@
 // ============================================================
-// VARNIKA AI — Gemini LLM Client
+// SMRIJAAL AI — Gemini LLM Client
 // Structured output, text generation, streaming
 // ============================================================
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY!;
-const GEMINI_MODEL = "gemini-2.0-flash";
-const GEMINI_PRO_MODEL = "gemini-1.5-pro";
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+export const GEMINI_PRO_MODEL = process.env.GEMINI_PRO_MODEL || "gemini-3.1-pro";
 
 interface GeminiMessage {
   role: "user" | "model";
